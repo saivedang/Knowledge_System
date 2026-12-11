@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title { font-size: 24px; font-weight: 700; fill: #f8fafc; }
+    .subtitle { font-size: 14px; fill: #94a3b8; }
+    .lane { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+    .box { fill: #1e293b; stroke: #334155; stroke-width: 1.2; }
+    .h { font-size: 14.5px; font-weight: 600; fill: #f1f5f9; }
+    .t { font-size: 12px; fill: #94a3b8; }
+    .flow { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+    .note { font-size: 11.5px; fill: #94a3b8; font-style: italic; }
+  </style>
+
+  <rect width="1200" height="610" rx="18" fill="url(#bg)"/>
+  <text x="50" y="52" class="title">How Nexus works</text>
+  <text x="50" y="76" class="subtitle">Two paths over one local database. Everything runs on your machine.</text>
+
+  <!-- Ingestion lane -->
+  <text x="50" y="118" class="lane" fill="#22d3ee">ADD A DOCUMENT</text>
+  <g>
+    <rect x="50" y="130" width="160" height="78" rx="10" class="box"/>
+    <text x="64" y="158" class="h">Upload</text>
+    <text x="64" y="178" class="t">PDF · TXT · MD · DOCX</text>
+    <text x="64" y="194" class="t">drag-and-drop or CLI</text>
+
+    <rect x="238" y="130" width="160" height="78" rx="10" class="box"/>
+    <text x="252" y="158" class="h">Validate</text>
+    <text x="252" y="178" class="t">type &amp; size checks</text>
+    <text x="252" y="194" class="t">SHA-256 dedupe</text>
+
+    <rect x="426" y="130" width="160" height="78" rx="10" class="box"/>
+    <text x="440" y="158" class="h">Extract</text>
+    <text x="440" y="178" class="t">PyMuPDF, keeps</text>
+    <text x="440" y="194" class="t">page numbers</text>
+
+    <rect x="614" y="130" width="160" height="78" rx="10" class="box"/>
+    <text x="628" y="158" class="h">Chunk</text>
+    <text x="628" y="178" class="t">sentence-aware,</text>
+    <text x="628" y="194" class="t">~1,200 chars + overlap</text>
+
+    <rect x="802" y="130" width="160" height="78" rx="10" class="box"/>
+    <text x="816" y="158" class="h">Embed &amp; index</text>
+    <text x="816" y="178" class="t">bge-small vectors</text>
+    <text x="816" y="194" class="t">+ BM25 keyword index</text>
+
+    <rect x="990" y="130" width="160" height="78" rx="10" class="box" stroke="#0e7490"/>
+    <text x="1004" y="158" class="h">Summarize</text>
+    <text x="1004" y="178" class="t">background, cited</text>
+    <text x="1004" y="194" class="t">and verified</text>
+  </g>
+  <path d="M210,169 H236" class="flow" marker-end="url(#arrow)"/>
+  <path d="M398,169 H424" class="flow" marker-end="url(#arrow)"/>
+  <path d="M586,169 H612" class="flow" marker-end="url(#arrow)"/>
+  <path d="M774,169 H800" class="flow" marker-end="url(#arrow)"/>
+  <path d="M962,169 H988" class="flow" marker-end="url(#arrow)"/>
+  <path d="M882,208 V256" class="flow" marker-end="url(#arrow)"/>
+  <path d="M1070,208 V256" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- Storage -->
+  <rect x="50" y="258" width="1100" height="100" rx="14" fill="#0b1222" stroke="#1e3a5f" stroke-dasharray="5 4"/>
+  <text x="70" y="282" class="lane" fill="#64748b">LOCAL STORAGE · storage/</text>
+  <rect x="70" y="292" width="420" height="52" rx="9" class="box"/>
+  <text x="86" y="314" class="h">SQLite</text>
+  <text x="86" y="333" class="t">documents · upload dates · chunk text · FTS5/BM25 · summaries</text>
+  <rect x="510" y="292" width="300" height="52" rx="9" class="box"/>
+  <text x="526" y="314" class="h">ChromaDB</text>
+  <text x="526" y="333" class="t">embeddings keyed by chunk id</text>
+  <rect x="830" y="292" width="300" height="52" rx="9" class="box"/>
+  <text x="846" y="314" class="h">Original files</text>
+  <text x="846" y="333" class="t">opened at the cited page</text>
+
+  <!-- Query lane -->
+  <path d="M210,358 V440" class="flow" marker-end="url(#arrow)"/>
+  <text x="218" y="402" class="t">catalog &amp; dates</text>
+  <path d="M370,358 V440" class="flow" marker-end="url(#arrow)"/>
+  <text x="378" y="402" class="t">passages</text>
+
+  <text x="50" y="432" class="lane" fill="#a78bfa">ASK A QUESTION</text>
+  <g>
+    <rect x="50" y="444" width="140" height="96" rx="10" class="box"/>
+    <text x="64" y="472" class="h">Question</text>
+    <text x="64" y="492" class="t">+ recent turns</text>
+    <text x="64" y="508" class="t">for follow-ups</text>
+
+    <rect x="210" y="444" width="140" height="96" rx="10" class="box"/>
+    <text x="224" y="472" class="h">Scope</text>
+    <text x="224" y="492" class="t">"uploaded yesterday",</text>
+    <text x="224" y="508" class="t">ticked documents,</text>
+    <text x="224" y="524" class="t">library catalog</text>
+
+    <rect x="370" y="444" width="140" height="96" rx="10" class="box"/>
+    <text x="384" y="472" class="h">Hybrid search</text>
+    <text x="384" y="492" class="t">BM25 + vectors,</text>
+    <text x="384" y="508" class="t">reciprocal rank</text>
+    <text x="384" y="524" class="t">fusion</text>
+
+    <rect x="530" y="444" width="140" height="96" rx="10" class="box" stroke="#b45309"/>
+    <text x="544" y="472" class="h">Rerank + gate</text>
+    <text x="544" y="492" class="t">cross-encoder;</text>
+    <text x="544" y="508" class="t">no evidence →</text>
+    <text x="544" y="524" class="t">"not found", no LLM</text>
+
+    <rect x="690" y="444" width="140" height="96" rx="10" class="box"/>
+    <text x="704" y="472" class="h">Local LLM</text>
+    <text x="704" y="492" class="t">Ollama (qwen2.5:3b)</text>
+    <text x="704" y="508" class="t">numbered sources,</text>
+    <text x="704" y="524" class="t">must cite</text>
+
+    <rect x="850" y="444" width="140" height="96" rx="10" class="box" stroke="#b45309"/>
+    <text x="864" y="472" class="h">Verify</text>
+    <text x="864" y="492" class="t">citation check,</text>
+    <text x="864" y="508" class="t">NLI claim check,</text>
+    <text x="864" y="524" class="t">auto-citation</text>
+
+    <rect x="1010" y="444" width="140" height="96" rx="10" class="box" stroke="#047857"/>
+    <text x="1024" y="472" class="h">Answer</text>
+    <text x="1024" y="492" class="t">streamed, with</text>
+    <text x="1024" y="508" class="t">sources linked to</text>
+    <text x="1024" y="524" class="t">their pages</text>
+  </g>
+  <path d="M190,492 H208" class="flow" marker-end="url(#arrow)"/>
+  <path d="M350,492 H368" class="flow" marker-end="url(#arrow)"/>
+  <path d="M510,492 H528" class="flow" marker-end="url(#arrow)"/>
+  <path d="M670,492 H688" class="flow" marker-end="url(#arrow)"/>
+  <path d="M830,492 H848" class="flow" marker-end="url(#arrow)"/>
+  <path d="M990,492 H1008" class="flow" marker-end="url(#arrow)"/>
+
+  <text x="50" y="580" class="note">Optional per-question web search is the only network call; web sources are labelled separately.</text>
+  <text x="1150" y="580" class="note" text-anchor="end">Background summaries pause whenever you ask a question.</text>
+</svg>

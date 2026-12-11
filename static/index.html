@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus • Local Knowledge</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="app-container">
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <div class="logo-icon">NX</div>
+                    <h2>Nexus</h2>
+                </div>
+                <div class="status-indicator" id="health" title="">
+                    <span class="dot" id="health-dot"></span>
+                    <span id="health-text">Connecting…</span>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <section class="upload-section">
+                    <h3>Add to library</h3>
+                    <label for="file-input" class="upload-btn" id="dropzone">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Drop files or click to upload<small>PDF, TXT, MD, DOCX</small></span>
+                    </label>
+                    <input type="file" id="file-input" accept=".pdf,.txt,.md,.docx" multiple hidden>
+                    <ul id="upload-messages" class="upload-messages"></ul>
+                </section>
+
+                <section class="documents-section">
+                    <div class="section-title">
+                        <h3>Library <span id="doc-count" class="count"></span></h3>
+                    </div>
+                    <input type="search" id="doc-filter" class="doc-filter" placeholder="Filter documents…" autocomplete="off">
+                    <p class="hint">Tick documents to ask about only those.</p>
+                    <ul id="docs-list" class="docs-list"></ul>
+                    <p id="docs-empty" class="empty hidden">No documents yet. Upload a paper to get started.</p>
+                </section>
+            </div>
+        </aside>
+
+        <main class="chat-area glass-panel">
+            <div class="chat-header">
+                <div>
+                    <h1>Research Assistant</h1>
+                    <p id="scope-text">Answers come only from your library, with citations.</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" id="clear-scope" class="ghost-btn hidden">Search all documents</button>
+                    <button type="button" id="new-chat" class="ghost-btn">New chat</button>
+                </div>
+            </div>
+
+            <div class="chat-history-wrapper">
+                <div class="chat-history" id="chat-history" aria-live="polite">
+                    <div class="message assistant">
+                        <div class="avatar">AI</div>
+                        <div class="content">
+                            Ask me anything about your papers and documents. Every answer cites the passages it came from. Click a citation to see the source, or open the PDF at that page.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <form id="chat-form">
+                    <div class="input-wrapper">
+                        <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Ask about your documents…  (Shift+Enter for a new line)"></textarea>
+                        <button type="submit" id="send-btn" title="Send">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </div>
+                </form>
+                <div class="input-footer">
+                    <label class="switch" title="Also search the internet for this question. Web sources are labelled separately.">
+                        <input type="checkbox" id="web-toggle">
+                        <span class="slider"></span>
+                        <span>Include web search</span>
+                    </label>
+                    <span>Runs fully on this laptop. Always check important claims against the cited source.</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

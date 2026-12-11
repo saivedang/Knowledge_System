@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 432" width="1200" height="432" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title { font-size: 24px; font-weight: 700; fill: #f8fafc; }
+    .subtitle { font-size: 14px; fill: #94a3b8; }
+    .box { fill: #1e293b; stroke: #334155; stroke-width: 1.2; }
+    .n { font-size: 13px; font-weight: 700; fill: #22d3ee; }
+    .h { font-size: 15px; font-weight: 600; fill: #f1f5f9; }
+    .t { font-size: 12.5px; fill: #94a3b8; }
+    .o { font-size: 12.5px; font-weight: 600; }
+    .flow { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+    .drop { stroke: #475569; stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+  </style>
+
+  <rect width="1200" height="432" rx="18" fill="url(#bg)"/>
+  <text x="50" y="52" class="title">Five safeguards against made-up answers</text>
+  <text x="50" y="76" class="subtitle">Every answer passes these checks. When one fails, you see it.</text>
+
+  <!-- steps -->
+  <rect x="50" y="104" width="200" height="162" rx="12" class="box"/>
+  <text x="68" y="132" class="n">1</text>
+  <text x="68" y="154" class="h">Evidence gate</text>
+  <text x="68" y="178" class="t">A cross-encoder scores</text>
+  <text x="68" y="195" class="t">every retrieved passage</text>
+  <text x="68" y="212" class="t">for relevance to the</text>
+  <text x="68" y="229" class="t">question.</text>
+
+  <rect x="275" y="104" width="200" height="162" rx="12" class="box"/>
+  <text x="293" y="132" class="n">2</text>
+  <text x="293" y="154" class="h">Constrained prompt</text>
+  <text x="293" y="178" class="t">The model sees only the</text>
+  <text x="293" y="195" class="t">numbered passages, must</text>
+  <text x="293" y="212" class="t">cite each sentence, and</text>
+  <text x="293" y="229" class="t">runs at temperature 0.</text>
+
+  <rect x="500" y="104" width="200" height="162" rx="12" class="box"/>
+  <text x="518" y="132" class="n">3</text>
+  <text x="518" y="154" class="h">Citation check</text>
+  <text x="518" y="178" class="t">Every [n] must point to</text>
+  <text x="518" y="195" class="t">a source that was really</text>
+  <text x="518" y="212" class="t">given to the model.</text>
+
+  <rect x="725" y="104" width="200" height="162" rx="12" class="box"/>
+  <text x="743" y="132" class="n">4</text>
+  <text x="743" y="154" class="h">Claim verification</text>
+  <text x="743" y="178" class="t">An NLI model tests each</text>
+  <text x="743" y="195" class="t">sentence against the</text>
+  <text x="743" y="212" class="t">passage it cites; uncited</text>
+  <text x="743" y="229" class="t">sentences get one if any</text>
+  <text x="743" y="246" class="t">passage supports them.</text>
+
+  <rect x="950" y="104" width="200" height="162" rx="12" class="box"/>
+  <text x="968" y="132" class="n">5</text>
+  <text x="968" y="154" class="h">Transparency</text>
+  <text x="968" y="178" class="t">Grounding label, evidence</text>
+  <text x="968" y="195" class="t">strength and the source</text>
+  <text x="968" y="212" class="t">passages, each linked to</text>
+  <text x="968" y="229" class="t">its page in the PDF.</text>
+
+  <path d="M250,179 H273" class="flow" marker-end="url(#arrow)"/>
+  <path d="M475,179 H498" class="flow" marker-end="url(#arrow)"/>
+  <path d="M700,179 H723" class="flow" marker-end="url(#arrow)"/>
+  <path d="M925,179 H948" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- outcomes -->
+  <path d="M150,266 V302" class="drop"/>
+  <path d="M375,266 V302" class="drop"/>
+  <path d="M600,266 V302" class="drop"/>
+  <path d="M825,266 V302" class="drop"/>
+  <path d="M1050,266 V302" class="drop"/>
+
+  <rect x="50" y="302" width="200" height="74" rx="10" fill="#2a1f0b" stroke="#b45309"/>
+  <text x="66" y="326" class="o" fill="#fbbf24">Nothing relevant?</text>
+  <text x="66" y="346" class="t">Answer "not found".</text>
+  <text x="66" y="363" class="t">The LLM is never called.</text>
+
+  <rect x="275" y="302" width="200" height="74" rx="10" fill="#132036" stroke="#1d4ed8"/>
+  <text x="291" y="326" class="o" fill="#93c5fd">No outside knowledge</text>
+  <text x="291" y="346" class="t">A worked example keeps</text>
+  <text x="291" y="363" class="t">small models on format.</text>
+
+  <rect x="500" y="302" width="200" height="74" rx="10" fill="#2a1f0b" stroke="#b45309"/>
+  <text x="516" y="326" class="o" fill="#fbbf24">Invented citation?</text>
+  <text x="516" y="346" class="t">Removed, and you get</text>
+  <text x="516" y="363" class="t">a warning.</text>
+
+  <rect x="725" y="302" width="200" height="74" rx="10" fill="#2a1f0b" stroke="#b45309"/>
+  <text x="741" y="326" class="o" fill="#fbbf24">Not supported?</text>
+  <text x="741" y="346" class="t">The sentence is</text>
+  <text x="741" y="363" class="t">highlighted in the answer.</text>
+
+  <rect x="950" y="302" width="200" height="74" rx="10" fill="#0d2a22" stroke="#047857"/>
+  <text x="966" y="326" class="o" fill="#34d399">Check in one click</text>
+  <text x="966" y="346" class="t">Every claim opens the</text>
+  <text x="966" y="363" class="t">page it came from.</text>
+
+  <text x="50" y="410" class="t" font-style="italic">The same checks run on document summaries.</text>
+</svg>

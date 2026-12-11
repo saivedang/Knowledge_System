@@ -1,6 +1,6 @@
 # Lab notes: sourdough starter experiments
 
-*Example document with fictional data, written to demonstrate Nexus.*
+*Example document with fictional data, written to demonstrate Hades.*
 
 ## Week 1 setup
 

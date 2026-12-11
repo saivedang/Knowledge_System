@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 432" width="1200" height="432" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/>
     </marker>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#111a2e"/>
-      <stop offset="1" stop-color="#0f172a"/>
+      <stop offset="0" stop-color="#0d0914"/>
+      <stop offset="1" stop-color="#000000"/>
     </linearGradient>
   </defs>
   <style>
-    .title { font-size: 24px; font-weight: 700; fill: #f8fafc; }
+    .title { font-size: 24px; font-weight: 700; fill: #ffffff; }
     .subtitle { font-size: 14px; fill: #94a3b8; }
-    .box { fill: #1e293b; stroke: #334155; stroke-width: 1.2; }
-    .n { font-size: 13px; font-weight: 700; fill: #22d3ee; }
-    .h { font-size: 15px; font-weight: 600; fill: #f1f5f9; }
+    .box { fill: #120d1a; stroke: #2e1f45; stroke-width: 1.2; }
+    .n { font-size: 13px; font-weight: 700; fill: #c084fc; }
+    .h { font-size: 15px; font-weight: 600; fill: #ffffff; }
     .t { font-size: 12.5px; fill: #94a3b8; }
     .o { font-size: 12.5px; font-weight: 600; }
-    .flow { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+    .flow { stroke: #8b5cf6; stroke-width: 1.6; fill: none; }
     .drop { stroke: #475569; stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
   </style>
 
@@ -82,8 +82,8 @@
   <text x="66" y="346" class="t">Answer "not found".</text>
   <text x="66" y="363" class="t">The LLM is never called.</text>
 
-  <rect x="275" y="302" width="200" height="74" rx="10" fill="#132036" stroke="#1d4ed8"/>
-  <text x="291" y="326" class="o" fill="#93c5fd">No outside knowledge</text>
+  <rect x="275" y="302" width="200" height="74" rx="10" fill="#1a0f2e" stroke="#7c3aed"/>
+  <text x="291" y="326" class="o" fill="#d8b4fe">No outside knowledge</text>
   <text x="291" y="346" class="t">A worked example keeps</text>
   <text x="291" y="363" class="t">small models on format.</text>
 

@@ -1,6 +1,8 @@
-# Nexus: a local research assistant for your own documents
+<p align="center"><img src="static/favicon.svg" width="88" alt="Hades logo: an all-seeing eye"></p>
 
-Nexus answers questions about your papers, reports and notes **with citations to the exact page**. It runs entirely on your own machine. Documents, search index and language model all stay local, and nothing leaves your computer unless you switch on web search for a question.
+# Hades: a local research assistant for your own documents
+
+Hades answers questions about your papers, reports and notes **with citations to the exact page**. It runs entirely on your own machine. Documents, search index and language model all stay local, and nothing leaves your computer unless you switch on web search for a question.
 
 It is built to say **"I couldn't find this"** instead of making something up, and to show you when a sentence isn't backed by your sources.
 
@@ -26,7 +28,7 @@ It is built to say **"I couldn't find this"** instead of making something up, an
 You need Linux or macOS, Python 3.11+, and [Ollama](https://ollama.com).
 
 ```bash
-git clone <this-repo-url> nexus && cd nexus
+git clone <this-repo-url> hades && cd hades
 ollama pull qwen2.5:3b     # the default model (~1.9 GB)
 ./start.sh                 # first run creates a virtualenv and installs dependencies
 ```
@@ -48,12 +50,12 @@ venv/bin/python -m app.cli ingest ~/papers
 1. **Evidence gate.** A cross-encoder scores every retrieved passage. If none clears the relevance threshold, the answer is "not found" and the LLM is never called.
 2. **Constrained prompt.** The model sees only numbered passages, must cite each sentence, and runs at temperature 0 with an explicit context window (Ollama otherwise silently truncates long prompts). A worked example in the prompt keeps small models on format.
 3. **Citation check.** Citations to sources that don't exist are removed and reported.
-4. **Claim verification.** A natural-language-inference model checks each cited sentence against the passage it cites, which also catches sentences that *contradict* the source. If the model leaves a factual sentence uncited, Nexus adds a citation to the passage that supports it, or highlights the sentence if no passage does.
+4. **Claim verification.** A natural-language-inference model checks each cited sentence against the passage it cites, which also catches sentences that *contradict* the source. If the model leaves a factual sentence uncited, Hades adds a citation to the passage that supports it, or highlights the sentence if no passage does.
 5. **Transparency.** Each answer shows a grounding label, the evidence strength, and the source passages linked to their pages.
 
 Questions about the library itself ("what did I upload today?") are answered straight from the database, with no LLM involved.
 
-**Limits.** No RAG system can guarantee zero hallucinations, and Nexus doesn't claim to. The checks make unsupported claims rare and visible instead of silent, but they aren't perfect:
+**Limits.** No RAG system can guarantee zero hallucinations, and Hades doesn't claim to. The checks make unsupported claims rare and visible instead of silent, but they aren't perfect:
 
 - The verifier can miss subtle errors, such as a correct number attached to the wrong group.
 - It sometimes highlights fair paraphrases.
@@ -62,7 +64,7 @@ Treat a highlight as "check this", not "this is wrong".
 
 ## Architecture
 
-![How Nexus works](docs/images/architecture.svg)
+![How Hades works](docs/images/architecture.svg)
 
 | Component | Choice |
 |---|---|
@@ -93,7 +95,7 @@ app/
   cli.py           command-line interface
 static/            the web UI
 tests/             pytest suite (fake models: runs offline in seconds)
-examples/          fictional sample documents to try Nexus with
+examples/          fictional sample documents to try Hades with
 ```
 
 All data lives in `storage/`: the original files, `library.sqlite3` and `vectors/`. Back up that folder to back up your library. It is git-ignored.

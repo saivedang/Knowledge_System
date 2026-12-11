@@ -98,6 +98,7 @@ def test_index_served_with_security_headers(client):
     assert r.status_code == 200
     assert "default-src 'self'" in r.headers["content-security-policy"]
     assert r.headers["x-content-type-options"] == "nosniff"
+    assert client.get("/styles.css").headers["cache-control"] == "no-cache"
 
 
 def test_unexpected_error_in_stream_is_reported(client, fakes, monkeypatch):

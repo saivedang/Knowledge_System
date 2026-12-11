@@ -336,7 +336,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function appendMessage(role) {
         const msg = el('div', `message ${role}`);
-        msg.append(el('div', 'avatar', role === 'user' ? 'You' : 'AI'));
+        const avatar = el('div', 'avatar', role === 'user' ? 'You' : undefined);
+        if (role !== 'user') {
+            const eye = el('img');
+            eye.src = 'favicon.svg';
+            eye.alt = 'Hades';
+            avatar.append(eye);
+        }
+        msg.append(avatar);
         const content = el('div', 'content');
         msg.append(content);
         chatHistory.append(msg);

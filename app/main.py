@@ -47,6 +47,9 @@ def create_app(
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         if response.headers.get("content-type", "").startswith("text/html"):
             response.headers.setdefault("Content-Security-Policy", CSP)
+        if not request.url.path.startswith("/api/"):
+            # UI files: make browsers revalidate (cheap ETag check) so an updated UI is never mixed with stale CSS/JS
+            response.headers.setdefault("Cache-Control", "no-cache")
         return response
 
     @app.exception_handler(Exception)
